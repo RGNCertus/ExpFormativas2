@@ -1,0 +1,182 @@
+/* --- Report Stats --- */
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.report-stat {
+  background: white;
+  border: 1px solid #d5e1f2;
+  border-radius: 13px;
+  padding: 22px;
+  box-shadow: 0 3px 15px rgba(18, 47, 99, .035);
+}
+
+.report-stat span {
+  display: block;
+  color: #647b9e;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.report-stat strong {
+  font-size: 30px;
+  color: #0b2c67;
+}
+
+/* --- Report Panel & Filters --- */
+.report-panel {
+  margin-bottom: 22px;
+  padding: 28px 32px;
+}
+
+.report-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.report-filters .field {
+  min-width: 0;
+}
+
+/* --- Report Actions --- */
+.report-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.report-actions .button {
+  padding: 12px 22px;
+}
+
+/* --- Report Table --- */
+.report-table {
+  width: 100%;
+  min-width: 790px;
+}
+
+.report-table td {
+  vertical-align: middle;
+}
+
+.report-table td:nth-child(5) {
+  max-width: 300px;
+  overflow-wrap: anywhere;
+}
+
+.report-table .status {
+  white-space: nowrap;
+}
+
+.report-table tbody tr:hover {
+  background: #f5f8fe;
+}
+
+.report-empty {
+  padding: 20px;
+  color: #60769b;
+  text-align: center;
+}
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 1000px) {
+  .report-filters,
+  .report-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .report-filters,
+  .report-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .report-panel {
+    padding: 20px 15px;
+  }
+  
+  .report-actions {
+    flex-wrap: wrap;
+  }
+  
+  .report-actions .button {
+    flex: 1;
+  }
+}
+.btn-eliminar {
+    border: 0;
+    background: #fdecec;
+    color: #c0392b;
+    border-radius: 8px;
+    padding: 6px 9px;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.btn-eliminar:hover {
+    background: #f8caca;
+}
+
+/* --- Gestión de consultores --- */
+.consultants-panel {
+  margin-bottom: 22px;
+}
+.consultant-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(280px, 1.3fr);
+  gap: 16px;
+  margin: 4px 0 18px;
+}
+.add-consultant {
+  display: flex;
+  gap: 8px;
+}
+.add-consultant input {
+  flex: 1;
+  min-width: 0;
+}
+.add-consultant .button {
+  min-height: 42px;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+.consultant-table {
+  min-width: 720px;
+}
+.consultant-table .consultant-name {
+  color: #17386f;
+  font-weight: 700;
+}
+.consultant-status-select {
+  min-width: 125px;
+  min-height: 36px;
+  padding: 6px 28px 6px 9px;
+  border: 1px solid #cbd7e7;
+  border-radius: 7px;
+  color: #243b5b;
+  background: #fff;
+}
+.consultant-note {
+  margin: 14px 0 0;
+  color: #7a8799;
+  font-size: 11px;
+}
+@media (max-width: 700px) {
+  .consultant-toolbar {
+    grid-template-columns: 1fr;
+  }
+  .add-consultant {
+    flex-wrap: wrap;
+  }
+  .add-consultant .button {
+    flex: 0 0 auto;
+  }
+}
