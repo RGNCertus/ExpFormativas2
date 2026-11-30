@@ -187,7 +187,7 @@
     b.title = "Eliminar";
     b.setAttribute("aria-label", "Eliminar");
 
-    b.innerHTML = '<img src="./img/eliminar.png" alt="Eliminar" class="icono-eliminar">';
+    b.innerHTML = '<img src="./img/Eliminar.png" alt="Eliminar" class="icono-eliminar">';
 
     b.addEventListener("click", () => eliminar(ids, mensaje));
 
