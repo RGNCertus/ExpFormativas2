@@ -178,22 +178,23 @@
             $("agregarConsultor").click();
         }
     });
-    function eliminar(ids, mensaje){
-  if(!confirm(mensaje))return;
-  const quitar=new Set(ids);
-  datos=obtener().filter(x=>!quitar.has(x.id));
-  localStorage.setItem("incidencias",JSON.stringify(datos));
-  pintar();
-}
-function botonEliminar(ids,mensaje){
-  const td=document.createElement("td");
-  const b=document.createElement("button");
-  b.type="button";b.className="btn-eliminar";b.textContent="🗑️";
-  b.title="Eliminar";b.setAttribute("aria-label","Eliminar");
-  b.addEventListener("click",()=>eliminar(ids,mensaje));
-  td.append(b);return td;
-} 
+    function botonEliminar(ids, mensaje) {
+    const td = document.createElement("td");
+    const b = document.createElement("button");
 
+    b.type = "button";
+    b.className = "btn-eliminar";
+    b.title = "Eliminar";
+    b.setAttribute("aria-label", "Eliminar");
+
+    b.innerHTML = '<img src="./img/eliminar.png" alt="Eliminar" class="icono-eliminar">';
+
+    b.addEventListener("click", () => eliminar(ids, mensaje));
+
+    td.append(b);
+
+    return td;
+}
     if (individual) {
         consultores.forEach(c => {
             const o = document.createElement("option");
@@ -425,7 +426,7 @@ function botonEliminar(ids,mensaje){
         doc.setFontSize(10);
         doc.setTextColor(100);
 
-        // Filtros aplicados (solo en la vista individual)
+        
         if (individual) {
             const consultor = $("consultorFiltro")?.value || "Todos";
             const estado = $("estadoFiltro")?.value || "Todos";
@@ -445,7 +446,7 @@ function botonEliminar(ids,mensaje){
 
         const startY = individual ? 125 : 95;
 
-        // --- Datos desde exportRows (ya vienen formateados) ---
+        
         if (!exportRows || exportRows.length <= 1) {
             doc.setFontSize(12);
             doc.setTextColor(150);
